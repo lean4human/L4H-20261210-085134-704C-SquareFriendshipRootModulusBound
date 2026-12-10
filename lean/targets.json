@@ -24,6 +24,30 @@
           "value": "该估计控制这些图的所有支配根的模长，其中的参数可以随四圈数选取。"
         }
       },
+      "review": {
+        "boundary_cases": "One petal is included and gives C4. The zero root is included. Division by t occurs only under 0 < t.",
+        "correspondence": {
+          "conclusion": "The modulus of z is at most the maximum of the three displayed real quantities, with the square-root term divided as a whole by 2.",
+          "correspondence": "The graph, polynomial and root conditions agree with the paper. The displayed finite bound agrees with the parameterized scratch result recorded by TrureTuring.",
+          "definitions": "The graph joins n four-cycles only at one hub. The polynomial sums one z^|S| for each ordinary dominating subset of the graph.",
+          "hypotheses": "The number n counts at least one petal, t is any strictly positive real number, and the complex argument z is a zero of the indicated polynomial.",
+          "reviewer": "site-review-z-ckQmS0D8V94HzQw9WS5GLCfY3kPe9j4bt22-is7Vg",
+          "scope": "This fixes a concrete answer to the finite upper-bound question. The real-root counts and the limiting locus are separate questions.",
+          "source_statement": "In arXiv:1501.05856v1, section 2, Question 2 on page 6 asks for a good upper bound on the modulus of the roots of F4,n."
+        },
+        "dependencies": "The frozen Lean file imports Mathlib and defines its own graph and polynomial evaluation. The paper and the subsequent report establish the origin of the mathematical content.",
+        "domains": "The variables range over natural petal counts, positive real parameters and complex roots. The inequality and its three comparison values are real.",
+        "evidence": {
+          "audit_sha256": "9bb27db01177a1ae17c361118dae0f0e26a67d529746a0f319e8f91d950177c6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cff10ed66a347fb2bcd49f9da3fa593edc8924570fa9edb00ff64e08a5602750"
+        },
+        "nonvacuity": "The family exists at each n ≥ 1. The full vertex set dominates, the empty set does not, and z = 0 satisfies the root hypothesis.",
+        "preparer": "site-publication-986fed4cdf5ca1806c85d156b94872a70488489d",
+        "reviewer": "site-review-z-ckQmS0D8V94HzQw9WS5GLCfY3kPe9j4bt22-is7Vg",
+        "source_sha256": "3ba8e8da753782371d26905952f45146c9d7a39e108701d37ca86b3e8dad76b1",
+        "target_digest": "ae643bec7c5972b41aa2fdfbea1110a48a0a543e4b5d2eff3d9bda78a8606e83"
+      },
       "source": {
         "authors": [
           "Somayeh Jahari",
@@ -35,7 +59,7 @@
         "revision": "986fed4cdf5ca1806c85d156b94872a70488489d",
         "sha256": "3ba8e8da753782371d26905952f45146c9d7a39e108701d37ca86b3e8dad76b1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ae643bec7c5972b41aa2fdfbea1110a48a0a543e4b5d2eff3d9bda78a8606e83"
     }
   }
