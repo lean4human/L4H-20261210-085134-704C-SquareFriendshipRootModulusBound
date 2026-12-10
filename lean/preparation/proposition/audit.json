@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1, the hub and the three private vertices form one C4. The graph construction also has an n = 0 instance, which the target excludes.",
+      "clause": "common-vertex-four-cycles",
+      "conclusion": "The construction gives precisely the common-vertex four-cycle family in section 2, with 3n+1 vertices and no loops.",
+      "definitions": "The Option none vertex is the hub. In a petal the undirected edges run from the hub to 0, then to 1, then to 2, then back to the hub.",
+      "dependencies": "Option, Fin and natural number successor comparisons represent the finite graph and its undirected adjacency directly.",
+      "hypotheses": "Different petals have disjoint private vertices. The index equality in private adjacency permits edges only within a single petal.",
+      "nonvacuity": "For every allowed n, there is a hub and at least one petal, and all the indicated edges are between distinct vertices.",
+      "quantifiers": "The graph is constructed for each positive integer n, with one petal for every element of Fin n and three private vertices per petal.",
+      "scope_and_credit": "The graph comes from Jahari and Alikhani’s section 2 definition of F(q,n) and Figure 2 in the specialization q = 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full vertex set passes by membership. The empty set fails at the hub because there is no vertex in the empty set to serve as a neighbor.",
+      "clause": "dominating-vertex-subsets",
+      "conclusion": "The filtered powerset contains exactly the dominating subsets of the ordinary domination polynomial in section 1.",
+      "definitions": "A vertex passes the filter if it belongs to S or has a neighbor in S. The source expresses this as the closed neighborhood of S equaling the vertex set.",
+      "dependencies": "The filter uses the frozen adjacency relation and finite subset enumeration over the frozen vertex type.",
+      "hypotheses": "The vertex and neighbor witness range over the same finite graph. The two orientations of hub adjacency and private adjacency give symmetry.",
+      "nonvacuity": "The full vertex set gives an explicit dominating subset for every allowed value of n.",
+      "quantifiers": "The powerset ranges over all subsets of the finite vertex type, and the filter tests every vertex of the graph for each subset.",
+      "scope_and_credit": "This is the ordinary domination notion used by Jahari and Alikhani in section 1, printed page 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset contributes no constant term. At n = 1 the paper specifies z^4 + 4z^3 + 6z^2 for the four-cycle.",
+      "clause": "domination-polynomial",
+      "conclusion": "The Lean value is the evaluation of D(F4,n,z), using the same nonnegative integer coefficients as the paper.",
+      "definitions": "Each dominating subset contributes z raised to its cardinality. Grouping the terms of size i gives coefficient d(G,i) as in the source.",
+      "dependencies": "The evaluation depends on the frozen adjacency filter, finite sums and natural powers in the complex field.",
+      "hypotheses": "The filter imposes ordinary domination and the input z is complex. The exponent S.card is a natural number.",
+      "nonvacuity": "The full vertex set contributes the unique top-degree monomial of degree 3n+1. Zero is a root because every contributing exponent is positive.",
+      "quantifiers": "For each allowed n and each complex argument z, the finite sum visits each dominating subset once.",
+      "scope_and_credit": "The definition follows section 1 on pages 1–2. Theorem 4 in section 2 supplies a recurrence for the same polynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifiers include n = 1 and z = 0. They require strict positivity of t, so t = 0 is outside the claim.",
+      "clause": "parameters-and-root",
+      "conclusion": "For every such n and t the implication applies to each root of the ordinary domination polynomial, including any real roots.",
+      "definitions": "The equality jahariAlikhaniSquareDominationEval n z = 0 expresses the paper’s definition of a domination root.",
+      "dependencies": "The antecedent uses the explicit graph enumerator. No root selection, restriction on multiplicity or limiting operation enters the target.",
+      "hypotheses": "The positive petal count selects the family in the published problem. The inequality 0 < t gives a positive real denominator in the bound.",
+      "nonvacuity": "For example n = 1, t = 1 and z = 0 satisfy the hypotheses, since the one-petal domination polynomial has no constant term.",
+      "quantifiers": "The target quantifies over every natural n with 1 ≤ n, every real t with 0 < t, and every complex z for which the evaluation is zero.",
+      "scope_and_credit": "Question 2 gives the root-modulus task on page 6. The real parameter t is part of the concrete bound recorded by TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak inequality permits equality with the bound. The first entry 8 covers z = 0 for all positive n and t.",
+      "clause": "finite-modulus-bound",
+      "conclusion": "The modulus is at most the largest of 8, 1+e^t and (3+sqrt(21+8n/t))/2, with the numerator divided by 2 as a whole.",
+      "definitions": "Lean’s complex norm is the modulus, Real.exp t is e^t, and the nested real maxima take the largest of the three displayed values.",
+      "dependencies": "The frozen target uses Mathlib’s complex norm, real exponential, real square root and maximum. The historical report supplies the attribution.",
+      "hypotheses": "The natural number n is cast to the reals in 8n/t. Positivity of n and t makes the argument 21+8n/t strictly positive.",
+      "nonvacuity": "Every right-hand entry is a finite real number for fixed admissible n and t and z = 0 yields an instance of the root condition.",
+      "quantifiers": "The bound holds for each positive choice of t at every positive petal count, for all complex zeros of the same polynomial.",
+      "scope_and_credit": "Jahari and Alikhani ask for a good upper bound in Question 2. TrureTuring records this explicit finite bound in FriendRoots.complex_root_modulus_bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cff10ed66a347fb2bcd49f9da3fa593edc8924570fa9edb00ff64e08a5602750",
+  "repository": "lean4human/L4H-20261210-085134-704C-SquareFriendshipRootModulusBound",
+  "reviewer_operation": "site-review-z-ckQmS0D8V94HzQw9WS5GLCfY3kPe9j4bt22-is7Vg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 1 on pages 1–2 defines ordinary domination and polynomial roots. Section 2 on pages 2–3 gives the shared-vertex cycle family. Question 2 on page 6 asks for an upper bound on the moduli of those roots. The five anchored clauses cover the graph, dominating subsets, finite sum, all parameters and roots, and the weak inequality with the exact three entries recorded by TrureTuring.",
+  "source_digest": "3ba8e8da753782371d26905952f45146c9d7a39e108701d37ca86b3e8dad76b1",
+  "target_id": "proposition"
+}

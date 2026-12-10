@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, form $F_{4,n}$ from $n$ disjoint copies of the cycle $C_4$ by identifying one vertex from each copy into a common hub.",
+      "id": "common-vertex-four-cycles",
+      "lean_fragment": "abbrev jahariAlikhaniSquareVertex (n : ℕ) := Option (Fin n × Fin 3)\n\n/-- In each petal the edges form the cycle hub, 0, 1, 2, hub. -/\ndef jahariAlikhaniSquareAdjacent {n : ℕ}\n    (u v : jahariAlikhaniSquareVertex n) : Prop :=\n  match u, v with\n  | none, none => False\n  | none, some (_, j) => j = 0 ∨ j = 2\n  | some (_, j), none => j = 0 ∨ j = 2\n  | some (i, j), some (k, l) =>\n      i = k ∧ (j.val + 1 = l.val ∨ l.val + 1 = j.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A vertex subset $S$ dominates $F_{4,n}$ if every vertex lies in $S$ or has a neighbor in $S$.",
+      "id": "dominating-vertex-subsets",
+      "lean_fragment": "  let subsets := (Finset.univ : Finset (jahariAlikhaniSquareVertex n)).powerset\n  ∑ S ∈ subsets.filter (fun S =>\n    ∀ v : jahariAlikhaniSquareVertex n,\n      v ∈ S ∨ ∃ u ∈ S, jahariAlikhaniSquareAdjacent u v), z ^ S.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $\\mathcal{D}_n$ denotes the set of dominating vertex subsets, the domination polynomial is $D_n(z)=\\sum_{S\\in\\mathcal{D}_n}z^{|S|}$.",
+      "id": "domination-polynomial",
+      "lean_fragment": "noncomputable def jahariAlikhaniSquareDominationEval (n : ℕ) (z : ℂ) : ℂ :=\n  let subsets := (Finset.univ : Finset (jahariAlikhaniSquareVertex n)).powerset\n  ∑ S ∈ subsets.filter (fun S =>\n    ∀ v : jahariAlikhaniSquareVertex n,\n      v ∈ S ∨ ∃ u ∈ S, jahariAlikhaniSquareAdjacent u v), z ^ S.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the following bound for every $n\\ge 1$, every real $t>0$, and every complex root $z$ of $D_n$.",
+      "id": "parameters-and-root",
+      "lean_fragment": "  ∀ (n : ℕ), 1 ≤ n → ∀ (t : ℝ), 0 < t → ∀ z : ℂ,\n    jahariAlikhaniSquareDominationEval n z = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n|z|\\le \\max\\left\\{8,\\ 1+e^t,\\ \\frac{3+\\sqrt{21+8n/t}}{2}\\right\\}.\n$$",
+      "id": "finite-modulus-bound",
+      "lean_fragment": "  ∀ (n : ℕ), 1 ≤ n → ∀ (t : ℝ), 0 < t → ∀ z : ℂ,\n    jahariAlikhaniSquareDominationEval n z = 0 →\n      ‖z‖ ≤ max 8 (max (1 + Real.exp t) ((3 + Real.sqrt (21 + 8 * (n : ℝ) / t)) / 2))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-986fed4cdf5ca1806c85d156b94872a70488489d",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition records a concrete finite bound for all positive petal counts and all complex domination roots, with any positive real parameter t.",
+      "credit": "Jahari and Alikhani defined the family, gave the polynomial recurrence and posed the question. TrureTuring recorded the concrete parameterized inequality.",
+      "motivation": "Jahari and Alikhani ask in Question 2 for a good upper bound on the modulus of the domination roots of the common-vertex four-cycle family.",
+      "statement": "For each positive integer $n$, form $F_{4,n}$ from $n$ disjoint copies of the cycle $C_4$ by identifying one vertex from each copy into a common hub. Write $D_n(z)$ for its domination polynomial.\n\nJahari and Alikhani ask for a good upper bound on the moduli of the roots of $D_n$. Prove the following bound for every $n\\ge 1$, every real $t>0$, and every complex root $z$ of $D_n$.\n\n$$\n|z|\\le \\max\\left\\{8,\\ 1+e^t,\\ \\frac{3+\\sqrt{21+8n/t}}{2}\\right\\}.\n$$",
+      "title": "Root-modulus bound for square friendship graphs (Jahari–Alikhani, Question 2)"
+    },
+    "zh": {
+      "contribution": "冻结命题给出一个显式的有限上界。它对所有正整数圈数、所有正实参数和支配多项式的全部复根成立。",
+      "credit": "Jahari 与 Alikhani 定义图族、给出多项式递推并提出问题。TrureTuring 的工作记录了此处采用的带参数不等式。",
+      "motivation": "Jahari 与 Alikhani 在问题 2 中询问共用一个顶点的四圈友谊图，其全部支配根的模长有怎样的好上界。",
+      "statement": "对每个正整数 $n$，取 $n$ 个互不相交的四圈 $C_4$，从每个四圈中选一个顶点，将这些顶点合并成同一个公共顶点，得到 $F_{4,n}$。记它的支配多项式为 $D_n(z)$。\n\nJahari 和 Alikhani 问 $D_n$ 的根的模长有什么好的上界。证明对每个 $n\\ge 1$、每个实数 $t>0$ 和 $D_n$ 的每个复根 $z$，都有\n\n$$\n|z|\\le \\max\\left\\{8,\\ 1+e^t,\\ \\frac{3+\\sqrt{21+8n/t}}{2}\\right\\}.\n$$",
+      "title": "四圈友谊图支配根的模长上界（Jahari–Alikhani 问题 2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-085134-704C-SquareFriendshipRootModulusBound",
+  "review_scope": {
+    "boundary_cases": "One petal is included and gives C4. The zero root is included. Division by t occurs only under 0 < t.",
+    "correspondence": {
+      "conclusion": "The modulus of z is at most the maximum of the three displayed real quantities, with the square-root term divided as a whole by 2.",
+      "correspondence": "The graph, polynomial and root conditions agree with the paper. The displayed finite bound agrees with the parameterized scratch result recorded by TrureTuring.",
+      "definitions": "The graph joins n four-cycles only at one hub. The polynomial sums one z^|S| for each ordinary dominating subset of the graph.",
+      "hypotheses": "The number n counts at least one petal, t is any strictly positive real number, and the complex argument z is a zero of the indicated polynomial.",
+      "reviewer": "site-review-z-ckQmS0D8V94HzQw9WS5GLCfY3kPe9j4bt22-is7Vg",
+      "scope": "This fixes a concrete answer to the finite upper-bound question. The real-root counts and the limiting locus are separate questions.",
+      "source_statement": "In arXiv:1501.05856v1, section 2, Question 2 on page 6 asks for a good upper bound on the modulus of the roots of F4,n."
+    },
+    "dependencies": "The frozen Lean file imports Mathlib and defines its own graph and polynomial evaluation. The paper and the subsequent report establish the origin of the mathematical content.",
+    "domains": "The variables range over natural petal counts, positive real parameters and complex roots. The inequality and its three comparison values are real.",
+    "nonvacuity": "The family exists at each n ≥ 1. The full vertex set dominates, the empty set does not, and z = 0 satisfies the root hypothesis.",
+    "preparer": "site-publication-986fed4cdf5ca1806c85d156b94872a70488489d",
+    "reviewer": "site-review-z-ckQmS0D8V94HzQw9WS5GLCfY3kPe9j4bt22-is7Vg",
+    "source_sha256": "3ba8e8da753782371d26905952f45146c9d7a39e108701d37ca86b3e8dad76b1",
+    "target_digest": "ae643bec7c5972b41aa2fdfbea1110a48a0a543e4b5d2eff3d9bda78a8606e83"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Somayeh Jahari",
+      "Saeid Alikhani"
+    ],
+    "locator": "§2, Question 2, printed and PDF p. 6. “What is a good upper bound on the modulus of the roots of F4,n?”",
+    "path": "README.md",
+    "prior_credit": "Jahari and Alikhani gave the domination-polynomial recurrence in Theorem 4 and asked Question 2. TrureTuring's Lean verification report records the displayed finite bound, and its written analysis gives further explicit bounds and the sharp leading asymptotic.",
+    "revision": "986fed4cdf5ca1806c85d156b94872a70488489d",
+    "sha256": "3ba8e8da753782371d26905952f45146c9d7a39e108701d37ca86b3e8dad76b1"
+  },
+  "source_digest": "3ba8e8da753782371d26905952f45146c9d7a39e108701d37ca86b3e8dad76b1",
+  "sources": {
+    "README.md": {
+      "sha256": "3ba8e8da753782371d26905952f45146c9d7a39e108701d37ca86b3e8dad76b1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Classical\n\n/-- The hub is none. Each petal has vertices indexed by 0, 1 and 2. -/\nabbrev jahariAlikhaniSquareVertex (n : ℕ) := Option (Fin n × Fin 3)\n\n/-- In each petal the edges form the cycle hub, 0, 1, 2, hub. -/\ndef jahariAlikhaniSquareAdjacent {n : ℕ}\n    (u v : jahariAlikhaniSquareVertex n) : Prop :=\n  match u, v with\n  | none, none => False\n  | none, some (_, j) => j = 0 ∨ j = 2\n  | some (_, j), none => j = 0 ∨ j = 2\n  | some (i, j), some (k, l) =>\n      i = k ∧ (j.val + 1 = l.val ∨ l.val + 1 = j.val)\n\n/-- Evaluate the ordinary domination polynomial by summing over dominating subsets. -/\nnoncomputable def jahariAlikhaniSquareDominationEval (n : ℕ) (z : ℂ) : ℂ :=\n  let subsets := (Finset.univ : Finset (jahariAlikhaniSquareVertex n)).powerset\n  ∑ S ∈ subsets.filter (fun S =>\n    ∀ v : jahariAlikhaniSquareVertex n,\n      v ∈ S ∨ ∃ u ∈ S, jahariAlikhaniSquareAdjacent u v), z ^ S.card\n\n/-- Jahari and Alikhani, arXiv:1501.05856v1, Question 2, p. 6. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 1 ≤ n → ∀ (t : ℝ), 0 < t → ∀ z : ℂ,\n    jahariAlikhaniSquareDominationEval n z = 0 →\n      ‖z‖ ≤ max 8 (max (1 + Real.exp t) ((3 + Real.sqrt (21 + 8 * (n : ℝ) / t)) / 2))\n",
+    "state": "preparing",
+    "target_digest": "ae643bec7c5972b41aa2fdfbea1110a48a0a543e4b5d2eff3d9bda78a8606e83"
+  },
+  "target_id": "proposition"
+}
